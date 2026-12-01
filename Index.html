@@ -1,0 +1,982 @@
+<!DOCTYPE htmlhtml, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+    .logo {
+        font-size: 16px;
+    }
+    .nav-actions {
+        gap: 10px;
+    }
+    .nav-item span:not(.cart-badge) {
+        font-size: 12px;
+    }
+    .product-title {
+        font-size: 17px;
+    }
+    .medical-card {
+        padding: 14px;
+    }
+}
+>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOKER'S KINGDOM | Boutique Officielle - Lunettes & Consultation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --jumia-orange: #f68b1e;
+            --jumia-orange-dark: #e07b16;
+            --bg-gray: #f1f1f2;
+            --text-dark: #313133;
+            --text-muted: #75757a;
+            --white: #ffffff;
+            --green-badge: #26a541;
+            --red-discount: #fef3e9;
+            --blue-medical: #1d4ed8;
+            --blue-medical-dark: #1e40af;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-gray);
+            color: var(--text-dark);
+        }
+
+        /* Top Banner */
+        .top-banner {
+            background-color: #1a1a1a;
+            color: var(--jumia-orange);
+            text-align: center;
+            padding: 6px 10px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        /* Header Jumia Style */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .logo span {
+            color: var(--jumia-orange);
+        }
+
+        .search-bar {
+            flex: 1;
+            display: flex;
+            max-width: 550px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #c7c7cd;
+            border-radius: 4px 0 0 4px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-bar button {
+            background-color: var(--jumia-orange);
+            color: var(--white);
+            border: none;
+            padding: 0 18px;
+            border-radius: 0 4px 4px 0;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(246, 139, 30, 0.3);
+        }
+
+        .search-bar button:hover {
+            background-color: var(--jumia-orange-dark);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            position: relative;
+            text-decoration: none;
+            color: var(--text-dark);
+        }
+
+        .cart-badge {
+            background-color: var(--jumia-orange);
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            left: 12px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 12px auto;
+            padding: 0 15px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Main Product Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto 30px;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: 2.3fr 1fr;
+            gap: 15px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 4px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        /* Product Left Section */
+        .product-main {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+        }
+
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .main-image-box {
+            border: 1px solid #ededed;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #fafafa;
+        }
+
+        .main-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .badge-official {
+            background-color: #276076;
+            color: white;
+            font-size: 11px;
+            padding: 3px 6px;
+            border-radius: 2px;
+            display: inline-block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        .product-title {
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1.3;
+            margin-bottom: 8px;
+        }
+
+        .brand-line {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ededed;
+        }
+
+        .brand-line a {
+            color: #264996;
+            text-decoration: none;
+        }
+
+        .rating {
+            color: var(--jumia-orange);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .price-box {
+            padding: 10px 0;
+            border-bottom: 1px solid #ededed;
+            margin-bottom: 15px;
+        }
+
+        .current-price {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .old-price-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 4px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .discount-tag {
+            background-color: var(--red-discount);
+            color: var(--jumia-orange);
+            font-size: 12px;
+            font-weight: bold;
+            padding: 2px 5px;
+            border-radius: 2px;
+        }
+
+        .stock-status {
+            color: var(--green-badge);
+            font-size: 12px;
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        /* Color Variants */
+        .variants-section {
+            margin-bottom: 18px;
+        }
+
+        .variant-label {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .variant-options {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .variant-btn {
+            border: 1px solid #c7c7cd;
+            background: var(--white);
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .variant-btn.active {
+            border: 2px solid var(--jumia-orange);
+            color: var(--jumia-orange);
+            font-weight: bold;
+            background-color: #fff9f2;
+        }
+
+        .color-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+            border: 1px solid #ccc;
+        }
+
+        /* Action Buttons */
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-jumia {
+            background-color: var(--jumia-orange);
+            color: var(--white);
+            border: none;
+            padding: 14px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 4px 8px rgba(246, 139, 30, 0.3);
+            text-transform: uppercase;
+        }
+
+        .btn-jumia:hover {
+            background-color: var(--jumia-orange-dark);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+            border: none;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        /* Consultation & Appointment Form Section */
+        .medical-card {
+            margin-top: 15px;
+            background-color: #f8fafc;
+            border: 1px solid #dbeafe;
+            border-left: 4px solid var(--blue-medical);
+            border-radius: 4px;
+            padding: 18px;
+        }
+
+        .medical-header h3 {
+            color: var(--blue-medical);
+            font-size: 17px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .medical-header p {
+            font-size: 13.5px;
+            line-height: 1.5;
+            color: #334155;
+            margin-bottom: 15px;
+        }
+
+        .rdv-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 13.5px;
+            background: var(--white);
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--blue-medical);
+        }
+
+        .btn-rdv {
+            grid-column: span 2;
+            background-color: var(--blue-medical);
+            color: var(--white);
+            border: none;
+            padding: 13px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            margin-top: 4px;
+            transition: background 0.2s;
+        }
+
+        .btn-rdv:hover {
+            background-color: var(--blue-medical-dark);
+        }
+
+        /* Delivery Sidebar (Right Column) */
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ededed;
+            margin-bottom: 12px;
+        }
+
+        .delivery-item {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .delivery-icon {
+            width: 36px;
+            height: 36px;
+            border: 1px solid #ededed;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--jumia-orange);
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .delivery-item h4 {
+            font-size: 13px;
+            margin-bottom: 3px;
+        }
+
+        .delivery-item p {
+            color: var(--text-muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .location-select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 12px;
+            border: 1px solid #c7c7cd;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+
+        /* Product Description Section */
+        .details-section {
+            margin-top: 15px;
+        }
+
+        .details-section h3 {
+            font-size: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ededed;
+            margin-bottom: 12px;
+        }
+
+        .specs-list {
+            list-style: none;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .specs-list li i {
+            color: var(--jumia-orange);
+            margin-right: 8px;
+        }
+
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .modal-content {
+            background: var(--white);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 6px;
+            padding: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ededed;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f1f2;
+            font-size: 14px;
+        }
+
+        @media (max-width: 850px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            .product-main {
+                grid-template-columns: 1fr;
+            }
+            .search-bar {
+                display: none;
+            }
+            .rdv-form {
+                grid-template-columns: 1fr;
+            }
+            .form-group.full-width,
+            .btn-rdv {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-banner">
+        <i class="fas fa-bolt"></i> VENTE FLASH ABIDJAN : LUNETTES À 20 000 FCFA • CONSULTATION & LUNETTES PHARMACEUTIQUES DISPONIBLES
+    </div>
+
+    <header>
+        <div class="navbar">
+            <a href="#" class="logo">
+                <i class="fas fa-crown" style="color: var(--jumia-orange);"></i>
+                JOKER'S <span>KINGDOM</span>
+            </a>
+
+            <div class="search-bar">
+                <input type="text" placeholder="Chercher des lunettes anti-lumière bleue, lunettes pharmaceutiques...">
+                <button>RECHERCHER</button>
+            </div>
+
+            <div class="nav-actions">
+                <a href="#rdv-consultation" class="nav-item" style="color: var(--blue-medical);">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Prendre RDV</span>
+                </a>
+                <div class="nav-item" onclick="toggleCart()">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                    <span>Panier</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        Accueil > Santé & Beauté > Optique & Lunettes > <strong>Lunettes Anti-Lumière Bleue UV 400</strong>
+    </div>
+
+    <div class="container">
+        <!-- Colonne Gauche : Produit + Formulaire RDV + Détails -->
+        <div>
+            <div class="card product-main">
+                <div class="product-gallery">
+                    <div class="main-image-box">
+                        <img src="IMG-20261129-WA7137.jpg" alt="Lunettes Anti-Lumière Bleue UV 400" id="product-img">
+                    </div>
+                    <p style="font-size: 12px; color: var(--text-muted); text-align: center;">
+                        <i class="fas fa-shield-alt"></i> Photos réelles prises en boutique
+                    </p>
+                </div>
+
+                <div class="product-info">
+                    <span class="badge-official">Boutique Officielle</span>
+                    <h1 class="product-title">Lunettes de Protection Anti-Lumière Bleue - Filtre Écran & UV 400 (Modèle 48□20-143)</h1>
+                    <div class="brand-line">
+                        Marque : <a href="#">JOKER'S KINGDOM</a> | <a href="#rdv-consultation">Réserver une consultation</a>
+                    </div>
+
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span style="color: #264996; margin-left: 5px;">(48 avis vérifiés)</span>
+                    </div>
+
+                    <div class="price-box">
+                        <div class="current-price">20 000 FCFA</div>
+                        <div class="old-price-row">
+                            <span class="old-price">25 000 FCFA</span>
+                            <span class="discount-tag">-20%</span>
+                        </div>
+                        <div class="stock-status"><i class="fas fa-check-circle"></i> En stock (Expédition immédiate)</div>
+                    </div>
+
+                    <!-- Sélection des couleurs -->
+                    <div class="variants-section">
+                        <span class="variant-label">Couleur de la monture : <span id="selected-color-name" style="color: var(--jumia-orange);">Noir Classique</span></span>
+                        <div class="variant-options">
+                            <button class="variant-btn active" onclick="selectColor('Noir Classique', this)">
+                                <span class="color-dot" style="background: #111;"></span> Noir
+                            </button>
+                            <button class="variant-btn" onclick="selectColor('Marron Translucide', this)">
+                                <span class="color-dot" style="background: #5c3a21;"></span> Marron
+                            </button>
+                            <button class="variant-btn" onclick="selectColor('Écaille de Tortue (Léopard)', this)">
+                                <span class="color-dot" style="background: #8b5a2b;"></span> Écaille / Léopard
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="cta-buttons">
+                        <button class="btn-jumia" onclick="addToCart()">
+                            <i class="fas fa-cart-plus"></i> Ajouter au panier - 20 000 FCFA
+                        </button>
+                        <a href="#" id="direct-whatsapp-btn" class="btn-whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp" style="font-size: 18px;"></i> Commander vite sur WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formulaire de Rendez-vous Consultation & Lunettes Pharmaceutiques -->
+            <div class="medical-card" id="rdv-consultation">
+                <div class="medical-header">
+                    <h3><i class="fas fa-user-md"></i> Rendez-vous Consultation & Lunettes Pharmaceutiques</h3>
+                    <p>
+                        Besoin d'un contrôle de la vue ou de verres correcteurs ? <strong>Je vous accompagne personnellement pour votre consultation</strong> et pour <strong>l'achat de vos lunettes pharmaceutiques</strong> adaptées à votre ordonnance. Remplissez ce formulaire pour réserver votre créneau :
+                    </p>
+                </div>
+
+                <form class="rdv-form" onsubmit="submitConsultationRDV(event)">
+                    <div class="form-group">
+                        <label for="rdv-name">Nom & Prénoms *</label>
+                        <input type="text" id="rdv-name" placeholder="Ex: Konan Jean" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rdv-phone">Numéro de téléphone (WhatsApp) *</label>
+                        <input type="tel" id="rdv-phone" placeholder="Ex: 07 00 00 00 00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rdv-service">Service souhaité *</label>
+                        <select id="rdv-service" required>
+                            <option value="Suivi pour consultation ophtalmologique">Suivi pour consultation de la vue</option>
+                            <option value="Achat de lunettes pharmaceutiques (avec ordonnance)">Achat de lunettes pharmaceutiques (j'ai une ordonnance)</option>
+                            <option value="Consultation + Achat de lunettes pharmaceutiques">Pack complet : Consultation + Lunettes pharmaceutiques</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rdv-date">Date souhaitée *</label>
+                        <input type="date" id="rdv-date" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rdv-commune">Votre commune (Abidjan)</label>
+                        <select id="rdv-commune">
+                            <option value="Cocody">Cocody</option>
+                            <option value="Yopougon">Yopougon</option>
+                            <option value="Plateau / Adjamé">Plateau / Adjamé</option>
+                            <option value="Marcory / Koumassi / Treichville">Marcory / Koumassi / Treichville</option>
+                            <option value="Abobo / Anyama">Abobo / Anyama</option>
+                            <option value="Bingerville / Grand-Bassam">Bingerville / Grand-Bassam</option>
+                            <option value="Autre ville">Autre ville (Intérieur)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rdv-time">Créneau horaire préféré</label>
+                        <select id="rdv-time">
+                            <option value="Matin (08h - 12h)">Matin (08h - 12h)</option>
+                            <option value="Après-midi (13h - 17h)">Après-midi (13h - 17h)</option>
+                            <option value="Fin de journée (17h - 19h)">Fin de journée (17h - 19h)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="rdv-notes">Précisions (facultatif)</label>
+                        <textarea id="rdv-notes" rows="2" placeholder="Ex: Fatigue visuelle devant l'ordinateur, besoin de verres antireflets, renouvellement d'ordonnance..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-rdv">
+                        <i class="fab fa-whatsapp" style="font-size: 18px;"></i> Confirmer ma demande de rendez-vous
+                    </button>
+                </form>
+            </div>
+
+            <!-- Détails techniques -->
+            <div class="card details-section">
+                <h3>Détails du produit & Services disponibles</h3>
+                <ul class="specs-list">
+                    <li><i class="fas fa-check"></i> <strong>Suivi Consultation & Optique Pharmaceutique :</strong> Accompagnement personnalisé pour votre consultation et l'acquisition de lunettes pharmaceutiques sur mesure.</li>
+                    <li><i class="fas fa-check"></i> <strong>Protection UV 400 & Anti-Lumière Bleue :</strong> Protège efficacement vos yeux contre la fatigue oculaire liée aux écrans (téléphone, ordinateur, TV, gaming).</li>
+                    <li><i class="fas fa-check"></i> <strong>Monture légère et résistante :</strong> Finition soignée avec charnières métalliques renforcées.</li>
+                    <li><i class="fas fa-check"></i> <strong>Dimensions universelles :</strong> Largeur verre 48 mm | Pont 20 mm | Branches 143 mm (Mixte Homme & Femme).</li>
+                    <li><i class="fas fa-check"></i> <strong>3 Coloris disponibles :</strong> Noir élégant, Marron ambré et Écaille de tortue tendance.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Colonne Droite : Livraison & Retours (Style Jumia) -->
+        <div>
+            <div class="card">
+                <div class="sidebar-title">Livraison, Consultation & Retours</div>
+                
+                <label style="font-size: 12px; font-weight: bold; display: block; margin-bottom: 5px;">Choisissez votre commune (Abidjan)</label>
+                <select class="location-select" id="commune-select" onchange="updateWhatsappLink()">
+                    <option value="Cocody">Cocody (1 500 FCFA)</option>
+                    <option value="Yopougon">Yopougon (1 500 FCFA)</option>
+                    <option value="Plateau / Adjamé">Plateau / Adjamé (1 000 FCFA)</option>
+                    <option value="Marcory / Koumassi / Treichville">Marcory / Koumassi / Treichville (1 500 FCFA)</option>
+                    <option value="Abobo / Anyama">Abobo / Anyama (2 000 FCFA)</option>
+                    <option value="Bingerville / Grand-Bassam">Bingerville / Grand-Bassam (2 500 FCFA)</option>
+                </select>
+
+                <div class="delivery-item">
+                    <div class="delivery-icon" style="color: var(--blue-medical);"><i class="fas fa-stethoscope"></i></div>
+                    <div>
+                        <h4>Consultation & Lunettes Pharmaceutiques</h4>
+                        <p>Suivi dédié pour votre consultation et l'achat de lunettes pharmaceutiques. <a href="#rdv-consultation" style="color: var(--blue-medical); font-weight: bold;">Prendre RDV ici</a>.</p>
+                    </div>
+                </div>
+
+                <div class="delivery-item">
+                    <div class="delivery-icon"><i class="fas fa-truck"></i></div>
+                    <div>
+                        <h4>Livraison Express à Domicile</h4>
+                        <p>Livré rapidement à Abidjan. Paiement à la livraison.</p>
+                    </div>
+                </div>
+
+                <div class="delivery-item">
+                    <div class="delivery-icon"><i class="fas fa-undo"></i></div>
+                    <div>
+                        <h4>Vérification à la livraison</h4>
+                        <p>Essayez et vérifiez la qualité de la monture avant de payer.</p>
+                    </div>
+                </div>
+
+                <div class="delivery-item">
+                    <div class="delivery-icon"><i class="fas fa-headset"></i></div>
+                    <div>
+                        <h4>Service Client & Suivi Direct</h4>
+                        <p>WhatsApp : <strong>+225 05 66 55 04 28</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Panier -->
+    <div class="modal" id="cart-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Votre Panier</h3>
+                <span style="cursor: pointer; font-size: 20px;" onclick="toggleCart()">&times;</span>
+            </div>
+            <div id="cart-items-container">
+                <p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Votre panier est vide.</p>
+            </div>
+            <div style="margin-top: 15px; border-top: 1px solid #ededed; padding-top: 12px;">
+                <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 12px;">
+                    <span>Total Produits :</span>
+                    <span id="cart-total">0 FCFA</span>
+                </div>
+                <button class="btn-whatsapp" style="width: 100%;" onclick="checkoutWhatsApp()">
+                    <i class="fab fa-whatsapp"></i> Finaliser la commande sur WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const PHONE_NUMBER = "2250566550428";
+        const UNIT_PRICE = 20000;
+        let selectedColor = "Noir Classique";
+        let cart = [];
+
+        // Définir la date minimum du formulaire à aujourd'hui
+        const dateInput = document.getElementById('rdv-date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+        dateInput.value = today;
+
+        function selectColor(color, btn) {
+            selectedColor = color;
+            document.getElementById('selected-color-name').innerText = color;
+            
+            document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateWhatsappLink();
+        }
+
+        function updateWhatsappLink() {
+            const commune = document.getElementById('commune-select').value;
+            const orderMessage = `Bonjour JOKER'S KINGDOM ! Je souhaite commander :\n- Produit : Lunettes Anti-Lumière Bleue UV 400\n- Couleur : ${selectedColor}\n- Prix : ${UNIT_PRICE.toLocaleString('fr-FR')} FCFA\n- Commune de livraison : ${commune}`;
+            document.getElementById('direct-whatsapp-btn').href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(orderMessage)}`;
+        }
+
+        function submitConsultationRDV(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('rdv-name').value.trim();
+            const phone = document.getElementById('rdv-phone').value.trim();
+            const service = document.getElementById('rdv-service').value;
+            const date = document.getElementById('rdv-date').value;
+            const commune = document.getElementById('rdv-commune').value;
+            const time = document.getElementById('rdv-time').value;
+            const notes = document.getElementById('rdv-notes').value.trim();
+
+            let message = `Bonjour JOKER'S KINGDOM ! Je souhaite prendre un rendez-vous :\n\n`;
+            message += `• Nom : ${name}\n`;
+            message += `• Téléphone : ${phone}\n`;
+            message += `• Service : ${service}\n`;
+            message += `• Date souhaitée : ${date}\n`;
+            message += `• Créneau : ${time}\n`;
+            message += `• Commune : ${commune}\n`;
+            if (notes) {
+                message += `• Précisions : ${notes}\n`;
+            }
+
+            window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function addToCart() {
+            const existing = cart.find(item => item.color === selectedColor);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ color: selectedColor, qty: 1, price: UNIT_PRICE });
+            }
+            updateCartUI();
+            toggleCart();
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-count').innerText = count;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-muted); text-align: center; padding: 20px 0;">Votre panier est vide.</p>';
+                document.getElementById('cart-total').innerText = "0 FCFA";
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach((item, index) => {
+                total += item.qty * item.price;
+                html += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>Lunettes UV 400</strong><br>
+                            <small style="color: #75757a;">Couleur : ${item.color}</small>
+                        </div>
+                        <div>
+                            <span>${item.qty} x ${item.price.toLocaleString('fr-FR')} F</span>
+                            <button onclick="removeItem(${index})" style="margin-left:8px; color:red; border:none; background:none; cursor:pointer;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+            document.getElementById('cart-total').innerText = total.toLocaleString('fr-FR') + " FCFA";
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return;
+            const commune = document.getElementById('commune-select').value;
+            let details = cart.map(i => `• ${i.qty}x Lunettes (${i.color}) = ${(i.qty * i.price).toLocaleString('fr-FR')} FCFA`).join('\n');
+            let total = cart.reduce((sum, i) => sum + (i.qty * i.price), 0);
+            
+            const message = `Bonjour JOKER'S KINGDOM ! Voici ma commande :\n\n${details}\n\nTotal articles : ${total.toLocaleString('fr-FR')} FCFA\nCommune de livraison : ${commune}`;
+            window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        updateWhatsappLink();
+    </script>
+</body>
+</html>
